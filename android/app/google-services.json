@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "544728823779",
+    "project_id": "utang-warung-968cc",
+    "storage_bucket": "utang-warung-968cc.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:544728823779:android:ed411776315ff8f79c52d6",
+        "android_client_info": {
+          "package_name": "com.example.utang_warung"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAtXltQrajXanKKMWaONcAi3aJLktMjn1E"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
