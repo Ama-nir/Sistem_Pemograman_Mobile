@@ -2,47 +2,56 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../pelanggan_model.dart';
+import '../../models/pelanggan_model.dart';
 import '../../utils/app_theme.dart';
 import '../../utils/format.dart';
+import '../../widgets/app_menu.dart';
 import '../../widgets/empty_view.dart';
 import '../../widgets/error_view.dart';
 import '../../widgets/loading_view.dart';
-import '../../widgets/page_frame.dart';
-import '../../widgets/title_pill.dart';
-import 'list_pelanggan_controller.dart';
+import '../../controllers/list_pelanggan_controller.dart';
 
 class ListPelangganView extends GetView<ListPelangganController> {
   const ListPelangganView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return PageFrame(
-      onAdd: controller.goTambah,
-      addTooltip: 'Tambah pelanggan',
-      child: Column(
-        children: [
-          const SizedBox(height: 28),
-          const TitlePill(
-            text: 'Daftar Pelanggan',
-            icon: Icons.people_alt_outlined,
-          ),
-          const SizedBox(height: 6),
-          Text(
-            'Ketuk kartu untuk melihat detail',
-            style: GoogleFonts.lora(
-              fontSize: 12,
-              fontStyle: FontStyle.italic,
-              color: AppColors.navy,
+    return Scaffold(
+      backgroundColor: Colors.white,
+      body: SafeArea(
+        child: Container(
+          decoration: BoxDecoration(
+            border: Border.all(color: AppColors.frameBlue, width: 8),
+            gradient: const LinearGradient(
+              begin: Alignment.topRight,
+              end: Alignment.bottomLeft,
+              colors: [AppColors.panelTop, AppColors.panelBottom],
             ),
           ),
-          const SizedBox(height: 12),
-          Expanded(child: Obx(_buildContent)),
-        ],
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              Column(
+                children: [
+                  const SizedBox(height: 28),
+                  const _TitlePill(),
+                  const SizedBox(height: 18),
+                  Expanded(child: Obx(_buildContent)),
+                ],
+              ),
+              // Menu bersama: cukup satu baris ini
+              AppMenu(
+                onAdd: controller.goTambah,
+                addTooltip: 'Tambah pelanggan',
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }
 
+  /// Memilih tampilan: loading / error / kosong / daftar.
   Widget _buildContent() {
     if (controller.isLoading.value) return const LoadingView();
 
@@ -61,6 +70,7 @@ class ListPelangganView extends GetView<ListPelangganController> {
     }
 
     return ListView.separated(
+      // bawah diberi ruang supaya kartu terakhir tidak tertutup menu
       padding: const EdgeInsets.fromLTRB(28, 4, 28, 130),
       itemCount: list.length,
       separatorBuilder: (context, index) => const SizedBox(height: 10),
@@ -72,7 +82,56 @@ class ListPelangganView extends GetView<ListPelangganController> {
   }
 }
 
-/// Kartu satu pelanggan. Panah di kanan menandakan kartu bisa diketuk.
+/// Judul "Daftar & Edit" berbentuk pil.
+class _TitlePill extends StatelessWidget {
+  const _TitlePill();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 240,
+      height: 34,
+      padding: const EdgeInsets.symmetric(horizontal: 6),
+      decoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(20),
+        gradient: const LinearGradient(
+          colors: [AppColors.navy, AppColors.bgTop],
+        ),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 24,
+            height: 24,
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(6),
+            ),
+            child: const Icon(
+              Icons.edit_outlined,
+              size: 16,
+              color: AppColors.navy,
+            ),
+          ),
+          Expanded(
+            child: Text(
+              'List Pelanggan',
+              textAlign: TextAlign.center,
+              style: GoogleFonts.lora(
+                fontSize: 20,
+                fontWeight: FontWeight.w700,
+                color: Colors.white,
+              ),
+            ),
+          ),
+          const SizedBox(width: 24),
+        ],
+      ),
+    );
+  }
+}
+
+/// Kartu satu pelanggan.
 class _PelangganCard extends StatelessWidget {
   const _PelangganCard({required this.pelanggan, required this.onTap});
 
@@ -106,10 +165,7 @@ class _PelangganCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final p = pelanggan;
-    final warnaHutang = p.lunas
-        ? AppColors.success
-        : (p.terlambat ? AppColors.danger : null);
+    final lunas = pelanggan.jumlahHutang <= 0;
 
     return Material(
       color: Colors.white,
@@ -125,43 +181,32 @@ class _PelangganCard extends StatelessWidget {
           child: Column(
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(vertical: 3),
+                width: double.infinity,
+                padding:
+                    const EdgeInsets.symmetric(vertical: 4, horizontal: 8),
                 decoration: BoxDecoration(
                   color: AppColors.navy,
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: Row(
-                  children: [
-                    const SizedBox(width: 28),
-                    Expanded(
-                      child: Text(
-                        p.nama,
-                        textAlign: TextAlign.center,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: GoogleFonts.lora(
-                          fontSize: 15,
-                          fontWeight: FontWeight.w700,
-                          color: Colors.white,
-                        ),
-                      ),
-                    ),
-                    const Icon(
-                      Icons.chevron_right_rounded,
-                      color: Colors.white,
-                      size: 26,
-                    ),
-                    const SizedBox(width: 2),
-                  ],
+                child: Text(
+                  pelanggan.nama,
+                  textAlign: TextAlign.center,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: GoogleFonts.lora(
+                    fontSize: 15,
+                    fontWeight: FontWeight.w700,
+                    color: Colors.white,
+                  ),
                 ),
               ),
               const SizedBox(height: 8),
-              _row('Nomor tlp:', p.noHp),
+              _row('Nomor tlp:', pelanggan.noHp),
               const SizedBox(height: 6),
               _row(
                 'Hutang:',
-                p.lunas ? 'Lunas' : Formatter.rupiah(p.jumlahHutang),
-                valueColor: warnaHutang,
+                lunas ? 'Lunas' : Formatter.rupiah(pelanggan.jumlahHutang),
+                valueColor: lunas ? AppColors.success : null,
               ),
             ],
           ),

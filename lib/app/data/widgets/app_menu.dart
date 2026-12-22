@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../utils/app_theme.dart';
-import 'menu_controller.dart';
+import '../controllers/menu_controller.dart';
 
 /// Tombol logo di kiri bawah yang membuka menu Home, Logout, dan Tambah.
 /// Pasang sebagai anak terakhir di dalam Stack halaman.

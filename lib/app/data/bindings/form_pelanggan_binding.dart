@@ -1,6 +1,6 @@
 import 'package:get/get.dart';
 
-import 'form_pelanggan_controller.dart';
+import '../controllers/form_pelanggan_controller.dart';
 
 class FormPelangganBinding extends Bindings {
   @override

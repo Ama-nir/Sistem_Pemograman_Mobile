@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../pelanggan_model.dart';
-import '../../routes/app_routes.dart';
-import '../../services/pelanggan_services.dart';
-import '../../utils/pesan.dart';
+import '../models/pelanggan_model.dart';
+import '../routes/app_routes.dart';
+import '../services/pelanggan_services.dart';
+import '../utils/pesan.dart';
 
 class DetailPelangganController extends GetxController {
   final PelangganService _service = Get.find<PelangganService>();

@@ -1,14 +1,14 @@
 import 'package:get/get.dart';
 
 import 'app_routes.dart';
-import '../modules/detail_pelanggan/detail_pelanggan_binding.dart';
-import '../modules/detail_pelanggan/detail_pelanggan_view.dart';
-import '../modules/form_pelanggan/form_pelanggan_binding.dart';
-import '../modules/form_pelanggan/form_pelanggan_view.dart';
-import '../modules/login/login_bindings.dart';
-import '../modules/login/login_view.dart';
-import '../modules/list_pelanggan/list_pelanggan_bindings.dart';
-import '../modules/list_pelanggan/list_pelanggan_view.dart';
+import '../bindings/detail_pelanggan_binding.dart';
+import '../views/detail_pelanggan_view.dart';
+import '../bindings/form_pelanggan_binding.dart';
+import '../views/form_pelanggan_view.dart';
+import '../bindings/login_binding.dart';
+import '../views/login_view.dart';
+import '../bindings/list_pelanggan_binding.dart';
+import '../views/list_pelanggan_view.dart';
 
 /// Menghubungkan setiap route dengan halaman (view) dan binding-nya.
 class AppPages {

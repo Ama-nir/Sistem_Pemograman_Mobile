@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../../utils/app_theme.dart';
-import '../../utils/validators.dart';
-import '../login/login_controllers.dart';
+import '../utils/app_theme.dart';
+import '../utils/validators.dart';
+import '../controllers/login_controller.dart';
 
 /// Tampilan halaman login & daftar (satu halaman, dua mode).
 class LoginView extends GetView<LoginController> {

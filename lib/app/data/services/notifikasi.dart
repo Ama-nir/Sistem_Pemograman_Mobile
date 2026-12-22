@@ -3,7 +3,7 @@ import 'package:get/get.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
 
-import '../modules/pelanggan_model.dart';
+import '../models/pelanggan_model.dart';
 import '../utils/format.dart';
 
 /// Notifikasi lokal untuk pengingat jatuh tempo (fitur perangkat).

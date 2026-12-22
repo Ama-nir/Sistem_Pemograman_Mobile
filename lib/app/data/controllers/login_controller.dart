@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../../services/auth.dart';
-import '../../routes/app_routes.dart';
-import '../../utils/app_theme.dart';
+import '../services/auth.dart';
+import '../routes/app_routes.dart';
+import '../utils/app_theme.dart';
 
 /// Logika halaman login & daftar.
 /// View hanya menampilkan; semua keputusan ada di sini.

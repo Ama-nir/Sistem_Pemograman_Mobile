@@ -3,7 +3,7 @@ import 'dart:async';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:get/get.dart';
 
-import '../modules/pelanggan_model.dart';
+import '../models/pelanggan_model.dart';
 import 'auth.dart';
 import 'local_db.dart';
 import 'notifikasi.dart';

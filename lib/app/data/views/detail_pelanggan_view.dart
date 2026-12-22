@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../../utils/app_theme.dart';
-import '../../utils/format.dart';
-import '../../widgets/page_frame.dart';
-import '../../widgets/pelanggan_parts.dart';
-import 'detail_pelanggan_controller.dart';
+import '../utils/app_theme.dart';
+import '../utils/format.dart';
+import '../widgets/page_frame.dart';
+import '../widgets/pelanggan_parts.dart';
+import '../controllers/detail_pelanggan_controller.dart';
 
 class DetailPelangganView extends GetView<DetailPelangganController> {
   const DetailPelangganView({super.key});
@@ -14,8 +14,9 @@ class DetailPelangganView extends GetView<DetailPelangganController> {
   @override
   Widget build(BuildContext context) {
     return PageFrame(
+      showBack: true,
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(20, 24, 20, 110),
+        padding: const EdgeInsets.fromLTRB(20, 4, 20, 110),
         child: Obx(() {
           final p = controller.pelanggan.value;
 

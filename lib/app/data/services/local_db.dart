@@ -2,7 +2,7 @@ import 'package:get/get.dart';
 import 'package:path/path.dart';
 import 'package:sqflite/sqflite.dart';
 
-import '../modules/pelanggan_model.dart';
+import '../models/pelanggan_model.dart';
 
 /// Database lokal (SQLite) supaya data tetap bisa dibuka tanpa internet.
 class LocalDbService extends GetxService {

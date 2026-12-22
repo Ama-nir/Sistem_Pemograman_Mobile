@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../pelanggan_model.dart';
-import '../../services/pelanggan_services.dart';
-import '../../utils/format.dart';
-import '../../utils/pesan.dart';
+import '../models/pelanggan_model.dart';
+import '../services/pelanggan_services.dart';
+import '../utils/format.dart';
+import '../utils/pesan.dart';
 
 /// Mode Tambah: dibuka tanpa arguments.
 /// Mode Edit  : dibuka dengan arguments berupa Pelanggan.

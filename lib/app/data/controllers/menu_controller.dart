@@ -14,6 +14,9 @@ class AppMenuController extends GetxController {
     Get.offAllNamed(Routes.pelangganList);
   }
 
+  /// Kembali ke halaman sebelumnya (tombol back di atas).
+  void kembali() => Get.back();
+
   void confirmLogout() {
     Get.dialog(
       AlertDialog(

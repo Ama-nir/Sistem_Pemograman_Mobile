@@ -3,13 +3,13 @@ import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../../utils/app_theme.dart';
-import '../../utils/format.dart';
-import '../../utils/validators.dart';
-import '../../widgets/page_frame.dart';
-import '../../widgets/pelanggan_parts.dart';
-import '../../widgets/title_pill.dart';
-import 'form_pelanggan_controller.dart';
+import '../utils/app_theme.dart';
+import '../utils/format.dart';
+import '../utils/validators.dart';
+import '../widgets/page_frame.dart';
+import '../widgets/pelanggan_parts.dart';
+import '../widgets/title_pill.dart';
+import '../controllers/form_pelanggan_controller.dart';
 
 class FormPelangganView extends GetView<FormPelangganController> {
   const FormPelangganView({super.key});
@@ -17,8 +17,9 @@ class FormPelangganView extends GetView<FormPelangganController> {
   @override
   Widget build(BuildContext context) {
     return PageFrame(
+      showBack: true,
       child: SingleChildScrollView(
-        padding: const EdgeInsets.fromLTRB(20, 24, 20, 110),
+        padding: const EdgeInsets.fromLTRB(20, 4, 20, 110),
         child: Form(
           key: controller.formKey,
           child: controller.isEdit

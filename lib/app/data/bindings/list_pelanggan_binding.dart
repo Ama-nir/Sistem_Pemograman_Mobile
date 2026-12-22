@@ -1,7 +1,7 @@
 import 'package:get/get.dart';
 
-import '../../services/pelanggan_services.dart';
-import 'list_pelanggan_controller.dart';
+import '../services/pelanggan_services.dart';
+import '../controllers/list_pelanggan_controller.dart';
 
 /// Membuat ListPelangganController saat halaman daftar pelanggan dibuka.
 class ListPelangganBinding extends Bindings {
