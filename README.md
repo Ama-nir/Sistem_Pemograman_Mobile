@@ -203,14 +203,6 @@ Workflow ada di `.github/workflows/build_apk.yaml`.
 
 ---
 
-## Tampilan Aplikasi
-
-| Login | Daftar Pelanggan | Tambah | Detail |
-|---|---|---|---|
-| ![Login](screenshots/login.png) | ![Daftar](screenshots/list.png) | ![Tambah](screenshots/tambah.png) | ![Detail](screenshots/detail.png) |
-
----
-
 ## Penggunaan AI
 
 Sesuai ketentuan tugas, kami mencantumkan bantuan AI yang digunakan:
