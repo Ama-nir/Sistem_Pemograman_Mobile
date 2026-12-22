@@ -21,6 +21,7 @@ Download link APK:
 ## Anggota Kelompok
 
 | Nama | NIM | Bagian yang dikerjakan |
+
 | Syahrial Ahmad Yusuf | 3337240008 | Bagian Logika |
 | Muhamad Haikal Syaifullah | 3337240033 | Bagian penampilan mostly view |
 
