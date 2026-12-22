@@ -65,7 +65,7 @@ class LoginView extends GetView<LoginController> {
               const LogoWarung(size: 104),
               const SizedBox(height: 14),
               Text(
-                'Warung Utang',
+                'Qian',
                 style: GoogleFonts.lora(
                   fontSize: 30,
                   fontWeight: FontWeight.w700,

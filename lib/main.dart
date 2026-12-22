@@ -43,7 +43,7 @@ class MyApp extends StatelessWidget {
     final auth = Get.find<AuthService>();
 
     return GetMaterialApp(
-      title: 'Warung Utang',
+      title: 'Qian',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       // Halaman utama = daftar pelanggan (kalau sudah login)
