@@ -2,56 +2,48 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 
-import '../../models/pelanggan_model.dart';
-import '../../utils/app_theme.dart';
-import '../../utils/format.dart';
-import '../../widgets/app_menu.dart';
-import '../../widgets/empty_view.dart';
-import '../../widgets/error_view.dart';
-import '../../widgets/loading_view.dart';
-import '../../controllers/list_pelanggan_controller.dart';
+import '../controllers/list_pelanggan_controller.dart';
+import '../models/pelanggan_model.dart';
+import '../utils/app_theme.dart';
+import '../utils/format.dart';
+import '../widgets/empty_view.dart';
+import '../widgets/error_view.dart';
+import '../widgets/loading_view.dart';
+import '../widgets/page_frame.dart';
+import '../widgets/pelanggan_parts.dart';
+import '../widgets/title_pill.dart';
 
 class ListPelangganView extends GetView<ListPelangganController> {
   const ListPelangganView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      body: SafeArea(
-        child: Container(
-          decoration: BoxDecoration(
-            border: Border.all(color: AppColors.frameBlue, width: 8),
-            gradient: const LinearGradient(
-              begin: Alignment.topRight,
-              end: Alignment.bottomLeft,
-              colors: [AppColors.panelTop, AppColors.panelBottom],
+    return PageFrame(
+      onAdd: controller.goTambah,
+      addTooltip: 'Tambah pelanggan',
+      child: Column(
+        children: [
+          const SizedBox(height: 28),
+          const TitlePill(
+            text: 'Daftar Pelanggan',
+            icon: Icons.people_alt_outlined,
+          ),
+          const SizedBox(height: 6),
+          Text(
+            'Ketuk kartu untuk melihat detail',
+            style: GoogleFonts.lora(
+              fontSize: 12,
+              fontStyle: FontStyle.italic,
+              color: AppColors.navy,
             ),
           ),
-          child: Stack(
-            fit: StackFit.expand,
-            children: [
-              Column(
-                children: [
-                  const SizedBox(height: 28),
-                  const _TitlePill(),
-                  const SizedBox(height: 18),
-                  Expanded(child: Obx(_buildContent)),
-                ],
-              ),
-              // Menu bersama: cukup satu baris ini
-              AppMenu(
-                onAdd: controller.goTambah,
-                addTooltip: 'Tambah pelanggan',
-              ),
-            ],
-          ),
-        ),
+          const SizedBox(height: 12),
+          Expanded(child: Obx(_buildContent)),
+        ],
       ),
     );
   }
 
-  /// Memilih tampilan: loading / error / kosong / daftar.
   Widget _buildContent() {
     if (controller.isLoading.value) return const LoadingView();
 
@@ -70,7 +62,6 @@ class ListPelangganView extends GetView<ListPelangganController> {
     }
 
     return ListView.separated(
-      // bawah diberi ruang supaya kartu terakhir tidak tertutup menu
       padding: const EdgeInsets.fromLTRB(28, 4, 28, 130),
       itemCount: list.length,
       separatorBuilder: (context, index) => const SizedBox(height: 10),
@@ -82,56 +73,7 @@ class ListPelangganView extends GetView<ListPelangganController> {
   }
 }
 
-/// Judul "Daftar & Edit" berbentuk pil.
-class _TitlePill extends StatelessWidget {
-  const _TitlePill();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 240,
-      height: 34,
-      padding: const EdgeInsets.symmetric(horizontal: 6),
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
-        gradient: const LinearGradient(
-          colors: [AppColors.navy, AppColors.bgTop],
-        ),
-      ),
-      child: Row(
-        children: [
-          Container(
-            width: 24,
-            height: 24,
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(6),
-            ),
-            child: const Icon(
-              Icons.edit_outlined,
-              size: 16,
-              color: AppColors.navy,
-            ),
-          ),
-          Expanded(
-            child: Text(
-              'List Pelanggan',
-              textAlign: TextAlign.center,
-              style: GoogleFonts.lora(
-                fontSize: 20,
-                fontWeight: FontWeight.w700,
-                color: Colors.white,
-              ),
-            ),
-          ),
-          const SizedBox(width: 24),
-        ],
-      ),
-    );
-  }
-}
-
-/// Kartu satu pelanggan.
+/// Kartu satu pelanggan. Panah di kanan menandakan kartu bisa diketuk.
 class _PelangganCard extends StatelessWidget {
   const _PelangganCard({required this.pelanggan, required this.onTap});
 
@@ -144,7 +86,7 @@ class _PelangganCard extends StatelessWidget {
         color: AppColors.navy,
       );
 
-  Widget _row(String label, String value, {Color? valueColor}) {
+  Widget _row(String label, String value) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 10),
       child: Row(
@@ -155,7 +97,7 @@ class _PelangganCard extends StatelessWidget {
             child: Text(
               value,
               textAlign: TextAlign.right,
-              style: _textStyle.copyWith(color: valueColor),
+              style: _textStyle,
             ),
           ),
         ],
@@ -165,7 +107,7 @@ class _PelangganCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final lunas = pelanggan.jumlahHutang <= 0;
+    final p = pelanggan;
 
     return Material(
       color: Colors.white,
@@ -181,32 +123,67 @@ class _PelangganCard extends StatelessWidget {
           child: Column(
             children: [
               Container(
-                width: double.infinity,
-                padding:
-                    const EdgeInsets.symmetric(vertical: 4, horizontal: 8),
+                padding: const EdgeInsets.symmetric(vertical: 3),
                 decoration: BoxDecoration(
                   color: AppColors.navy,
                   borderRadius: BorderRadius.circular(12),
                 ),
-                child: Text(
-                  pelanggan.nama,
-                  textAlign: TextAlign.center,
-                  maxLines: 1,
-                  overflow: TextOverflow.ellipsis,
-                  style: GoogleFonts.lora(
-                    fontSize: 15,
-                    fontWeight: FontWeight.w700,
-                    color: Colors.white,
-                  ),
+                child: Row(
+                  children: [
+                    const SizedBox(width: 28),
+                    Expanded(
+                      child: Text(
+                        p.nama,
+                        textAlign: TextAlign.center,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: GoogleFonts.lora(
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                    const Icon(
+                      Icons.chevron_right_rounded,
+                      color: Colors.white,
+                      size: 26,
+                    ),
+                    const SizedBox(width: 2),
+                  ],
                 ),
               ),
               const SizedBox(height: 8),
-              _row('Nomor tlp:', pelanggan.noHp),
+              _row('Nomor tlp:', p.noHp),
               const SizedBox(height: 6),
-              _row(
-                'Hutang:',
-                lunas ? 'Lunas' : Formatter.rupiah(pelanggan.jumlahHutang),
-                valueColor: lunas ? AppColors.success : null,
+              _row('Hutang:', Formatter.rupiah(p.jumlahHutang)),
+              const SizedBox(height: 6),
+              // Status + keterangan tenggat
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                child: Row(
+                  children: [
+                    Text('Status:', style: _textStyle),
+                    const Spacer(),
+                    StatusChip(p),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 4),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                child: Align(
+                  alignment: Alignment.centerRight,
+                  child: Text(
+                    p.keteranganTenggat,
+                    style: GoogleFonts.lora(
+                      fontSize: 12,
+                      fontStyle: FontStyle.italic,
+                      fontWeight: FontWeight.w600,
+                      color: StatusChip.warna(p),
+                    ),
+                  ),
+                ),
               ),
             ],
           ),

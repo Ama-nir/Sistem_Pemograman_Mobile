@@ -30,6 +30,7 @@ class AppColors {
   static const formCard = Color(0xFFC8C4DE); // kartu Catatan baru
   static const fieldGrey = Color(0xFFD6D6D6); // kolom isian halaman edit
   static const noteGrey = Color(0xFFC9D0DA); // kotak catatan tambahan
+  static const warning = Color(0xFFEF6C00); // oranye untuk status Aktif
 }
 
 class AppTheme {

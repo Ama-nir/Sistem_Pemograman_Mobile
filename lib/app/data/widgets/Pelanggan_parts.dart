@@ -2,6 +2,38 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 import '../utils/app_theme.dart';
+import '../models/pelanggan_model.dart';
+
+/// Label status berwarna: Lunas (hijau), Aktif (oranye), Terlambat (merah).
+class StatusChip extends StatelessWidget {
+  const StatusChip(this.pelanggan, {super.key});
+
+  final Pelanggan pelanggan;
+
+  /// Warna sesuai status, dipakai juga untuk teks keterangan.
+  static Color warna(Pelanggan p) => p.lunas
+      ? AppColors.success
+      : (p.terlambat ? AppColors.danger : AppColors.warning);
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 3),
+      decoration: BoxDecoration(
+        color: warna(pelanggan),
+        borderRadius: BorderRadius.circular(20),
+      ),
+      child: Text(
+        pelanggan.status,
+        style: GoogleFonts.lora(
+          fontSize: 12,
+          fontWeight: FontWeight.w700,
+          color: Colors.white,
+        ),
+      ),
+    );
+  }
+}
 
 /// Pil navy berisi nama pelanggan (header kartu edit & detail).
 class NamaHeader extends StatelessWidget {

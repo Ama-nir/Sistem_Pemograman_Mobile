@@ -29,7 +29,28 @@ class Pelanggan {
     return !lunas && tanggalTenggat.isBefore(hariIni);
   }
 
-  // ---------- Firestore ----------
+    /// Status utang: Lunas, Aktif (belum lewat tenggat), atau Terlambat.
+  String get status => lunas ? 'Lunas' : (terlambat ? 'Terlambat' : 'Aktif');
+
+  /// Selisih hari dari hari ini ke tanggal tenggat (negatif = sudah lewat).
+  int get sisaHari {
+    final now = DateTime.now();
+    final hariIni = DateTime(now.year, now.month, now.day);
+    final tenggat = DateTime(
+        tanggalTenggat.year, tanggalTenggat.month, tanggalTenggat.day);
+    return tenggat.difference(hariIni).inDays;
+  }
+
+  /// Keterangan singkat untuk pemilik warung.
+  String get keteranganTenggat {
+    if (lunas) return 'Sudah lunas';
+    final h = sisaHari;
+    if (h < 0) return 'Lewat ${-h} hari dari tenggat';
+    if (h == 0) return 'Jatuh tempo hari ini';
+    return 'Jatuh tempo $h hari lagi';
+  }
+
+  //  Firestore 
   factory Pelanggan.fromFirestore(
       DocumentSnapshot<Map<String, dynamic>> doc) {
     final data = doc.data() ?? {};
@@ -55,7 +76,7 @@ class Pelanggan {
         'catatan': catatan,
       };
 
-  // ---------- SQLite ----------
+  //  SQLite 
   Map<String, Object?> toSql(String uid) => {
         'id': id,
         'uid': uid,

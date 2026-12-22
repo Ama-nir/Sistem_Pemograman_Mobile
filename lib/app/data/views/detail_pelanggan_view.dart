@@ -2,11 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../controllers/detail_pelanggan_controller.dart';
 import '../utils/app_theme.dart';
 import '../utils/format.dart';
 import '../widgets/page_frame.dart';
 import '../widgets/pelanggan_parts.dart';
-import '../controllers/detail_pelanggan_controller.dart';
 
 class DetailPelangganView extends GetView<DetailPelangganController> {
   const DetailPelangganView({super.key});
@@ -19,6 +19,7 @@ class DetailPelangganView extends GetView<DetailPelangganController> {
         padding: const EdgeInsets.fromLTRB(20, 4, 20, 110),
         child: Obx(() {
           final p = controller.pelanggan.value;
+          final warnaStatus = StatusChip.warna(p);
 
           return Container(
             padding: const EdgeInsets.all(16),
@@ -30,11 +31,24 @@ class DetailPelangganView extends GetView<DetailPelangganController> {
             child: Column(
               children: [
                 NamaHeader(p.nama),
-                const SizedBox(height: 18),
+                const SizedBox(height: 10),
+                // Status + keterangan tenggat
+                StatusChip(p),
+                const SizedBox(height: 4),
+                Text(
+                  p.keteranganTenggat,
+                  style: GoogleFonts.lora(
+                    fontSize: 13,
+                    fontStyle: FontStyle.italic,
+                    fontWeight: FontWeight.w600,
+                    color: warnaStatus,
+                  ),
+                ),
+                const SizedBox(height: 16),
                 _Info(label: 'Nomor tlp:', value: p.noHp),
                 _Info(
                   label: 'Jumlah hutang:',
-                  value: p.lunas ? 'Lunas' : Formatter.rupiah(p.jumlahHutang),
+                  value: Formatter.rupiah(p.jumlahHutang),
                   color: p.lunas ? AppColors.success : AppColors.navy,
                 ),
                 const SizedBox(height: 4),
@@ -49,7 +63,6 @@ class DetailPelangganView extends GetView<DetailPelangganController> {
                       label: 'Batas tenggat',
                       value: Formatter.tanggal(p.tanggalTenggat),
                       color: p.terlambat ? AppColors.danger : AppColors.navy,
-                      keterangan: p.terlambat ? 'Terlambat' : null,
                     ),
                   ],
                 ),
@@ -152,13 +165,11 @@ class _InfoKecil extends StatelessWidget {
     required this.label,
     required this.value,
     this.color = AppColors.navy,
-    this.keterangan,
   });
 
   final String label;
   final String value;
   final Color color;
-  final String? keterangan;
 
   @override
   Widget build(BuildContext context) {
@@ -182,15 +193,6 @@ class _InfoKecil extends StatelessWidget {
               color: color,
             ),
           ),
-          if (keterangan != null)
-            Text(
-              keterangan!,
-              style: GoogleFonts.lora(
-                fontSize: 11,
-                fontStyle: FontStyle.italic,
-                color: color,
-              ),
-            ),
         ],
       ),
     );

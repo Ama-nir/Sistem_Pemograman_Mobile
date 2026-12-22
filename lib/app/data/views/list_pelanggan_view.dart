@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../controllers/list_pelanggan_controller.dart';
 import '../models/pelanggan_model.dart';
 import '../utils/app_theme.dart';
 import '../utils/format.dart';
@@ -9,8 +10,8 @@ import '../widgets/empty_view.dart';
 import '../widgets/error_view.dart';
 import '../widgets/loading_view.dart';
 import '../widgets/page_frame.dart';
+import '../widgets/pelanggan_parts.dart';
 import '../widgets/title_pill.dart';
-import '../controllers/list_pelanggan_controller.dart';
 
 class ListPelangganView extends GetView<ListPelangganController> {
   const ListPelangganView({super.key});
@@ -85,7 +86,7 @@ class _PelangganCard extends StatelessWidget {
         color: AppColors.navy,
       );
 
-  Widget _row(String label, String value, {Color? valueColor}) {
+  Widget _row(String label, String value) {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 10),
       child: Row(
@@ -96,7 +97,7 @@ class _PelangganCard extends StatelessWidget {
             child: Text(
               value,
               textAlign: TextAlign.right,
-              style: _textStyle.copyWith(color: valueColor),
+              style: _textStyle,
             ),
           ),
         ],
@@ -107,9 +108,6 @@ class _PelangganCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final p = pelanggan;
-    final warnaHutang = p.lunas
-        ? AppColors.success
-        : (p.terlambat ? AppColors.danger : null);
 
     return Material(
       color: Colors.white,
@@ -158,10 +156,34 @@ class _PelangganCard extends StatelessWidget {
               const SizedBox(height: 8),
               _row('Nomor tlp:', p.noHp),
               const SizedBox(height: 6),
-              _row(
-                'Hutang:',
-                p.lunas ? 'Lunas' : Formatter.rupiah(p.jumlahHutang),
-                valueColor: warnaHutang,
+              _row('Hutang:', Formatter.rupiah(p.jumlahHutang)),
+              const SizedBox(height: 6),
+              // Status + keterangan tenggat
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                child: Row(
+                  children: [
+                    Text('Status:', style: _textStyle),
+                    const Spacer(),
+                    StatusChip(p),
+                  ],
+                ),
+              ),
+              const SizedBox(height: 4),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 10),
+                child: Align(
+                  alignment: Alignment.centerRight,
+                  child: Text(
+                    p.keteranganTenggat,
+                    style: GoogleFonts.lora(
+                      fontSize: 12,
+                      fontStyle: FontStyle.italic,
+                      fontWeight: FontWeight.w600,
+                      color: StatusChip.warna(p),
+                    ),
+                  ),
+                ),
               ),
             ],
           ),
