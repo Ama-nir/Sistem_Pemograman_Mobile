@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
-import '../utils/app_theme.dart';
 import '../controllers/menu_controller.dart';
+import '../utils/app_theme.dart';
+import 'logo_warung.dart';
 
 /// Tombol logo di kiri bawah yang membuka menu Home, Logout, dan Tambah.
 /// Pasang sebagai anak terakhir di dalam Stack halaman.
@@ -21,10 +22,10 @@ class _AppMenuState extends State<AppMenu> {
   bool _open = false;
 
   static const double _margin = 14; // jarak logo dari tepi
-  static const double _logoSize = 64; // ukuran tombol logo
-  static const double _btnSize = 50; // ukuran tombol menu
-  static const double _bgSize = 185; // ukuran latar seperempat lingkaran
-  static const double _dist = 82; // jarak tombol menu dari pusat logo
+  static const double _logoSize = 72; // ukuran tombol logo
+  static const double _btnSize = 56; // ukuran tombol menu
+  static const double _bgSize = 210; // ukuran latar seperempat lingkaran
+  static const double _dist = 92; // jarak tombol menu dari pusat logo
 
   void _toggle() => setState(() => _open = !_open);
   void _close() => setState(() => _open = false);
@@ -136,8 +137,7 @@ class _AppMenuState extends State<AppMenu> {
   }
 }
 
-/// Logo dengan bingkai putih. Ganti Icon dengan Image.asset
-/// kalau file logo sudah ada.
+/// Logo 欠 dengan bingkai putih; ditekan untuk membuka menu.
 class _LogoButton extends StatelessWidget {
   const _LogoButton({required this.size, required this.onTap});
 
@@ -149,28 +149,12 @@ class _LogoButton extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        width: size,
-        height: size,
         padding: const EdgeInsets.all(3),
         decoration: BoxDecoration(
           color: Colors.white,
-          borderRadius: BorderRadius.circular(16),
+          borderRadius: BorderRadius.circular(18),
         ),
-        child: Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(13),
-            gradient: const LinearGradient(
-              begin: Alignment.topRight,
-              end: Alignment.bottomLeft,
-              colors: [AppColors.logoTop, AppColors.logoBottom],
-            ),
-          ),
-          child: const Icon(
-            Icons.storefront_rounded,
-            color: Colors.white,
-            size: 34,
-          ),
-        ),
+        child: LogoWarung(size: size - 6),
       ),
     );
   }
@@ -203,7 +187,7 @@ class _MenuButton extends StatelessWidget {
           child: SizedBox(
             width: size,
             height: size,
-            child: Icon(icon, color: Colors.white, size: 28),
+            child: Icon(icon, color: Colors.white, size: 30),
           ),
         ),
       ),

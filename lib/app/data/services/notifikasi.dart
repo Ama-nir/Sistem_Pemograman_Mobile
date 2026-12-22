@@ -9,6 +9,7 @@ import '../utils/format.dart';
 /// Notifikasi lokal untuk pengingat jatuh tempo (fitur perangkat).
 class NotifikasiService extends GetxService {
   final _plugin = FlutterLocalNotificationsPlugin();
+  static const _modeTes = false; 
 
   static const _detail = NotificationDetails(
     android: AndroidNotificationDetails(
@@ -50,13 +51,15 @@ class NotifikasiService extends GetxService {
     if (p.lunas) return;
 
     final sekarang = tz.TZDateTime.now(tz.local);
-    final waktu = tz.TZDateTime(
-      tz.local,
-      p.tanggalTenggat.year,
-      p.tanggalTenggat.month,
-      p.tanggalTenggat.day,
-      8, // jam 08.00
-    );
+    final waktu = _modeTes
+        ? sekarang.add(const Duration(seconds: 10)) // tes: 10 detik lagi
+        : tz.TZDateTime(
+            tz.local,
+            p.tanggalTenggat.year,
+            p.tanggalTenggat.month,
+            p.tanggalTenggat.day,
+            8, // jam 08.00
+          );
 
     final judul = 'Hutang jatuh tempo hari ini';
     final isi = '${p.nama} - sisa ${Formatter.rupiah(p.jumlahHutang)}';

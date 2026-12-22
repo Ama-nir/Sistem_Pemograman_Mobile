@@ -20,7 +20,7 @@ class AppColors {
   static const link = Color(0xFF4F46E5);
   static const danger = Color(0xFFC62828);
 
-    // Halaman daftar pelanggan
+  // Halaman daftar pelanggan
   static const navy = Color(0xFF1B1464);
   static const frameBlue = Color(0xFF1E33A8);
   static const panelTop = Color(0xFFC3C2D8);

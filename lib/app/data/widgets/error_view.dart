@@ -18,18 +18,22 @@ class ErrorView extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             const Icon(Icons.cloud_off_outlined,
-                size: 56, color: AppColors.danger),
+                size: 80, color: AppColors.danger),
             const SizedBox(height: 12),
             Text(
               message,
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 15, color: AppColors.navy),
+              style: const TextStyle(fontSize: 18, color: AppColors.navy),
             ),
             const SizedBox(height: 16),
             OutlinedButton.icon(
               onPressed: onRetry,
               icon: const Icon(Icons.refresh),
               label: const Text('Coba lagi'),
+              style: OutlinedButton.styleFrom(
+                minimumSize: const Size(180, 50),
+                textStyle: const TextStyle(fontSize: 17),
+              ),
             ),
           ],
         ),

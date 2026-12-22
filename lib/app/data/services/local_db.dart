@@ -17,7 +17,8 @@ class LocalDbService extends GetxService {
       jumlah_hutang INTEGER NOT NULL DEFAULT 0,
       tanggal_masuk INTEGER,
       tanggal_tenggat INTEGER,
-      catatan TEXT
+      catatan TEXT,
+      hutang_sebelum_lunas INTEGER NOT NULL DEFAULT 0
     )
   ''';
 
@@ -25,7 +26,7 @@ class LocalDbService extends GetxService {
     final path = join(await getDatabasesPath(), 'utang_warung.db');
     _db = await openDatabase(
       path,
-      version: 2,
+      version: 3,
       onCreate: (db, version) => db.execute(_buatTabelPelanggan),
       onUpgrade: (db, oldVersion, newVersion) async {
         // Tabel ini hanya salinan Firestore, jadi aman dibuat ulang

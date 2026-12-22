@@ -38,17 +38,20 @@ class PelangganService extends GetxService {
     final lokal = await _local.getPelanggan(uid);
     if (lokal.isNotEmpty) yield lokal;
 
-    try {
-      await for (final snap in _col(uid).orderBy('nama').snapshots()) {
-        final list = snap.docs.map(Pelanggan.fromFirestore).toList();
-        if (snap.metadata.isFromCache && list.isEmpty && lokal.isNotEmpty) {
-          continue;
-        }
-        await _local.replacePelanggan(uid, list);
-        yield list;
-      }
-    } catch (e) {
-      if (lokal.isEmpty) rethrow;
+    await for (final snap in _col(uid).orderBy('nama').snapshots()) {
+      final list = snap.docs.map(Pelanggan.fromFirestore).toList();
+
+      // Cache Firestore bisa kosong saat offline padahal SQLite berisi.
+      // Lewati hanya kalau kosongnya BUKAN karena perubahan dari HP ini
+      // (misalnya baru menghapus pelanggan terakhir).
+      final cacheKosong = snap.metadata.isFromCache &&
+          !snap.metadata.hasPendingWrites &&
+          list.isEmpty &&
+          lokal.isNotEmpty;
+      if (cacheKosong) continue;
+
+      await _local.replacePelanggan(uid, list);
+      yield list;
     }
   }
 

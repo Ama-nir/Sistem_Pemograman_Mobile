@@ -25,13 +25,13 @@ class EmptyView extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(icon, size: 56, color: AppColors.navy.withAlpha(120)),
+            Icon(icon, size: 80, color: AppColors.navy.withAlpha(120)),
             const SizedBox(height: 12),
             Text(
               message,
               textAlign: TextAlign.center,
               style: const TextStyle(
-                fontSize: 16,
+                fontSize: 19,
                 color: AppColors.navy,
                 fontWeight: FontWeight.w600,
               ),
@@ -42,6 +42,11 @@ class EmptyView extends StatelessWidget {
                 onPressed: onAction,
                 style: FilledButton.styleFrom(
                   backgroundColor: AppColors.navy,
+                  minimumSize: const Size(200, 50),
+                  textStyle: const TextStyle(
+                    fontSize: 17,
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
                 child: Text(actionLabel!),
               ),

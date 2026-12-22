@@ -13,6 +13,7 @@ import '../widgets/page_frame.dart';
 import '../widgets/pelanggan_parts.dart';
 import '../widgets/title_pill.dart';
 
+/// Halaman utama: daftar semua pelanggan.
 class ListPelangganView extends GetView<ListPelangganController> {
   const ListPelangganView({super.key});
 
@@ -23,16 +24,18 @@ class ListPelangganView extends GetView<ListPelangganController> {
       addTooltip: 'Tambah pelanggan',
       child: Column(
         children: [
-          const SizedBox(height: 28),
-          const TitlePill(
-            text: 'Daftar Pelanggan',
-            icon: Icons.people_alt_outlined,
+          const Padding(
+            padding: EdgeInsets.fromLTRB(16, 20, 16, 0),
+            child: TitlePill(
+              text: 'Daftar Pelanggan',
+              icon: Icons.people_alt_outlined,
+            ),
           ),
-          const SizedBox(height: 6),
+          const SizedBox(height: 8),
           Text(
             'Ketuk kartu untuk melihat detail',
             style: GoogleFonts.lora(
-              fontSize: 12,
+              fontSize: 14,
               fontStyle: FontStyle.italic,
               color: AppColors.navy,
             ),
@@ -62,9 +65,10 @@ class ListPelangganView extends GetView<ListPelangganController> {
     }
 
     return ListView.separated(
-      padding: const EdgeInsets.fromLTRB(28, 4, 28, 130),
+      // bawah diberi ruang supaya kartu terakhir tidak tertutup menu logo
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 140),
       itemCount: list.length,
-      separatorBuilder: (context, index) => const SizedBox(height: 10),
+      separatorBuilder: (context, index) => const SizedBox(height: 14),
       itemBuilder: (context, index) => _PelangganCard(
         pelanggan: list[index],
         onTap: () => controller.openDetail(list[index]),
@@ -81,25 +85,20 @@ class _PelangganCard extends StatelessWidget {
   final VoidCallback onTap;
 
   TextStyle get _textStyle => GoogleFonts.lora(
-        fontSize: 14,
+        fontSize: 17,
         fontWeight: FontWeight.w700,
         color: AppColors.navy,
       );
 
-  Widget _row(String label, String value) {
+  Widget _row(String label, Widget value) {
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 10),
+      padding: const EdgeInsets.symmetric(horizontal: 12),
       child: Row(
         children: [
           Text(label, style: _textStyle),
           const SizedBox(width: 8),
-          Expanded(
-            child: Text(
-              value,
-              textAlign: TextAlign.right,
-              style: _textStyle,
-            ),
-          ),
+          const Spacer(),
+          value,
         ],
       ),
     );
@@ -113,24 +112,24 @@ class _PelangganCard extends StatelessWidget {
       color: Colors.white,
       clipBehavior: Clip.antiAlias,
       shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(14),
-        side: const BorderSide(color: AppColors.navy, width: 2),
+        borderRadius: BorderRadius.circular(18),
+        side: const BorderSide(color: AppColors.navy, width: 2.5),
       ),
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(6, 6, 6, 10),
+          padding: const EdgeInsets.fromLTRB(8, 8, 8, 14),
           child: Column(
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(vertical: 3),
+                padding: const EdgeInsets.symmetric(vertical: 6),
                 decoration: BoxDecoration(
                   color: AppColors.navy,
-                  borderRadius: BorderRadius.circular(12),
+                  borderRadius: BorderRadius.circular(14),
                 ),
                 child: Row(
                   children: [
-                    const SizedBox(width: 28),
+                    const SizedBox(width: 34),
                     Expanded(
                       child: Text(
                         p.nama,
@@ -138,7 +137,7 @@ class _PelangganCard extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: GoogleFonts.lora(
-                          fontSize: 15,
+                          fontSize: 19,
                           fontWeight: FontWeight.w700,
                           color: Colors.white,
                         ),
@@ -147,37 +146,30 @@ class _PelangganCard extends StatelessWidget {
                     const Icon(
                       Icons.chevron_right_rounded,
                       color: Colors.white,
-                      size: 26,
+                      size: 30,
                     ),
-                    const SizedBox(width: 2),
+                    const SizedBox(width: 4),
                   ],
                 ),
+              ),
+              const SizedBox(height: 12),
+              _row('Nomor tlp:', Text(p.noHp, style: _textStyle)),
+              const SizedBox(height: 8),
+              _row(
+                'Hutang:',
+                Text(Formatter.rupiah(p.jumlahHutang), style: _textStyle),
               ),
               const SizedBox(height: 8),
-              _row('Nomor tlp:', p.noHp),
+              _row('Status:', StatusChip(p)),
               const SizedBox(height: 6),
-              _row('Hutang:', Formatter.rupiah(p.jumlahHutang)),
-              const SizedBox(height: 6),
-              // Status + keterangan tenggat
               Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 10),
-                child: Row(
-                  children: [
-                    Text('Status:', style: _textStyle),
-                    const Spacer(),
-                    StatusChip(p),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 4),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 10),
+                padding: const EdgeInsets.symmetric(horizontal: 12),
                 child: Align(
                   alignment: Alignment.centerRight,
                   child: Text(
                     p.keteranganTenggat,
                     style: GoogleFonts.lora(
-                      fontSize: 12,
+                      fontSize: 14,
                       fontStyle: FontStyle.italic,
                       fontWeight: FontWeight.w600,
                       color: StatusChip.warna(p),

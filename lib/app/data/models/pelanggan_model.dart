@@ -10,6 +10,10 @@ class Pelanggan {
   final DateTime tanggalTenggat;
   final String catatan; // opsional: cicilan, keterangan, dll.
 
+  /// Jumlah hutang sebelum ditandai lunas lewat tombol "Lunaskan".
+  /// Dipakai untuk mengembalikan hutang saat lunas dibatalkan.
+  final int hutangSebelumLunas;
+
   const Pelanggan({
     required this.id,
     required this.nama,
@@ -18,18 +22,15 @@ class Pelanggan {
     required this.tanggalMasuk,
     required this.tanggalTenggat,
     this.catatan = '',
+    this.hutangSebelumLunas = 0,
   });
 
   bool get lunas => jumlahHutang <= 0;
 
   /// Sudah lewat tanggal tenggat dan belum lunas.
-  bool get terlambat {
-    final now = DateTime.now();
-    final hariIni = DateTime(now.year, now.month, now.day);
-    return !lunas && tanggalTenggat.isBefore(hariIni);
-  }
+  bool get terlambat => !lunas && sisaHari < 0;
 
-    /// Status utang: Lunas, Aktif (belum lewat tenggat), atau Terlambat.
+  /// Status hutang: Lunas, Aktif (belum lewat tenggat), atau Terlambat.
   String get status => lunas ? 'Lunas' : (terlambat ? 'Terlambat' : 'Aktif');
 
   /// Selisih hari dari hari ini ke tanggal tenggat (negatif = sudah lewat).
@@ -50,6 +51,24 @@ class Pelanggan {
     return 'Jatuh tempo $h hari lagi';
   }
 
+  /// Salinan dengan beberapa nilai diganti.
+  Pelanggan copyWith({
+    int? jumlahHutang,
+    int? hutangSebelumLunas,
+    String? catatan,
+  }) {
+    return Pelanggan(
+      id: id,
+      nama: nama,
+      noHp: noHp,
+      jumlahHutang: jumlahHutang ?? this.jumlahHutang,
+      tanggalMasuk: tanggalMasuk,
+      tanggalTenggat: tanggalTenggat,
+      catatan: catatan ?? this.catatan,
+      hutangSebelumLunas: hutangSebelumLunas ?? this.hutangSebelumLunas,
+    );
+  }
+
   //  Firestore 
   factory Pelanggan.fromFirestore(
       DocumentSnapshot<Map<String, dynamic>> doc) {
@@ -64,6 +83,7 @@ class Pelanggan {
       tanggalTenggat:
           (data['tanggalTenggat'] as Timestamp?)?.toDate() ?? DateTime.now(),
       catatan: data['catatan'] as String? ?? '',
+      hutangSebelumLunas: (data['hutangSebelumLunas'] as num? ?? 0).toInt(),
     );
   }
 
@@ -74,6 +94,7 @@ class Pelanggan {
         'tanggalMasuk': Timestamp.fromDate(tanggalMasuk),
         'tanggalTenggat': Timestamp.fromDate(tanggalTenggat),
         'catatan': catatan,
+        'hutangSebelumLunas': hutangSebelumLunas,
       };
 
   //  SQLite 
@@ -86,6 +107,7 @@ class Pelanggan {
         'tanggal_masuk': tanggalMasuk.millisecondsSinceEpoch,
         'tanggal_tenggat': tanggalTenggat.millisecondsSinceEpoch,
         'catatan': catatan,
+        'hutang_sebelum_lunas': hutangSebelumLunas,
       };
 
   factory Pelanggan.fromSql(Map<String, Object?> row) => Pelanggan(
@@ -98,5 +120,6 @@ class Pelanggan {
         tanggalTenggat: DateTime.fromMillisecondsSinceEpoch(
             row['tanggal_tenggat'] as int? ?? 0),
         catatan: row['catatan'] as String? ?? '',
+        hutangSebelumLunas: row['hutang_sebelum_lunas'] as int? ?? 0,
       );
 }

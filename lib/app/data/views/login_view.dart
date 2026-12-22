@@ -2,11 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:google_fonts/google_fonts.dart';
 
+import '../controllers/login_controller.dart';
 import '../utils/app_theme.dart';
 import '../utils/validators.dart';
-import '../controllers/login_controller.dart';
+import '../widgets/logo_warung.dart';
 
-/// Tampilan halaman login & daftar (satu halaman, dua mode).
+/// Tampilan halaman masuk & daftar (satu halaman, dua mode).
 class LoginView extends GetView<LoginController> {
   const LoginView({super.key});
 
@@ -23,14 +24,15 @@ class LoginView extends GetView<LoginController> {
           ),
         ),
         child: SafeArea(
-          // LayoutBuilder + ScrollView: kartu memenuhi layar,
-          // tapi tetap bisa digulir saat keyboard muncul.
+          // Kartu memenuhi layar, tetap bisa digulir saat keyboard muncul
           child: LayoutBuilder(
             builder: (context, constraints) => SingleChildScrollView(
-              padding: const EdgeInsets.symmetric(horizontal: 36, vertical: 32),
+              padding: const EdgeInsets.all(16),
               child: ConstrainedBox(
-                constraints:
-                    BoxConstraints(minHeight: constraints.maxHeight - 64),
+                constraints: BoxConstraints(
+                  minHeight:
+                      (constraints.maxHeight - 32).clamp(0.0, double.infinity),
+                ),
                 child: IntrinsicHeight(child: _buildCard()),
               ),
             ),
@@ -42,9 +44,9 @@ class LoginView extends GetView<LoginController> {
 
   Widget _buildCard() {
     return Container(
-      padding: const EdgeInsets.fromLTRB(24, 48, 24, 28),
+      padding: const EdgeInsets.fromLTRB(22, 40, 22, 26),
       decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(20),
+        borderRadius: BorderRadius.circular(24),
         gradient: const LinearGradient(
           begin: Alignment.topRight,
           end: Alignment.bottomLeft,
@@ -56,120 +58,134 @@ class LoginView extends GetView<LoginController> {
         child: Obx(() {
           final isRegister = controller.isRegister.value;
           final hide = controller.hidePassword.value;
+          final loading = controller.isLoading.value;
 
           return Column(
             children: [
-              const _Logo(),
-              const SizedBox(height: 80),
+              const LogoWarung(size: 104),
+              const SizedBox(height: 14),
+              Text(
+                'Warung Utang',
+                style: GoogleFonts.lora(
+                  fontSize: 30,
+                  fontWeight: FontWeight.w700,
+                  color: AppColors.navy,
+                ),
+              ),
+              const SizedBox(height: 4),
+              Text(
+                isRegister
+                    ? 'Buat akun baru untuk warungmu'
+                    : 'Masuk untuk melihat catatan utang',
+                textAlign: TextAlign.center,
+                style: GoogleFonts.lora(fontSize: 16, color: AppColors.textDark),
+              ),
+              const SizedBox(height: 36),
               _RoundedField(
                 controller: controller.emailC,
                 hint: 'Email',
+                icon: Icons.email_outlined,
                 keyboardType: TextInputType.emailAddress,
                 validator: Validators.email,
               ),
-              const SizedBox(height: 28),
+              const SizedBox(height: 18),
               _RoundedField(
                 controller: controller.passwordC,
                 hint: 'Password',
+                icon: Icons.lock_outline,
                 obscure: hide,
                 validator: Validators.password,
-                suffix: GestureDetector(
-                  onTap: controller.toggleHidePassword,
-                  child: Icon(
+                suffix: IconButton(
+                  onPressed: controller.toggleHidePassword,
+                  icon: Icon(
                     hide ? Icons.visibility_off : Icons.visibility,
-                    size: 20,
                     color: AppColors.hint,
                   ),
                 ),
               ),
               if (isRegister) ...[
-                const SizedBox(height: 28),
+                const SizedBox(height: 18),
                 _RoundedField(
                   controller: controller.confirmC,
-                  hint: 'Confirm password',
+                  hint: 'Konfirmasi password',
+                  icon: Icons.lock_reset,
                   obscure: hide,
                   validator: (v) =>
                       Validators.confirmPassword(v, controller.passwordC.text),
                 ),
               ],
-              const SizedBox(height: 40),
+              const SizedBox(height: 32),
               const Spacer(),
-              _buildBottomRow(isRegister),
+              // Tombol utama: Masuk / Daftar
+              SizedBox(
+                width: double.infinity,
+                height: 56,
+                child: FilledButton(
+                  onPressed: loading ? null : controller.submit,
+                  style: FilledButton.styleFrom(
+                    backgroundColor: AppColors.navy,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(18),
+                    ),
+                  ),
+                  child: loading
+                      ? const SizedBox(
+                          width: 24,
+                          height: 24,
+                          child: CircularProgressIndicator(
+                            strokeWidth: 2.5,
+                            color: Colors.white,
+                          ),
+                        )
+                      : Text(
+                          isRegister ? 'Daftar' : 'Masuk',
+                          style: GoogleFonts.lora(
+                            fontSize: 20,
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                ),
+              ),
+              const SizedBox(height: 14),
+              // Tombol kedua: pindah mode (lebih besar dari teks biasa)
+              SizedBox(
+                width: double.infinity,
+                height: 52,
+                child: OutlinedButton(
+                  onPressed: loading ? null : controller.toggleMode,
+                  style: OutlinedButton.styleFrom(
+                    backgroundColor: Colors.white.withAlpha(150),
+                    side: const BorderSide(color: AppColors.navy, width: 1.5),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(18),
+                    ),
+                  ),
+                  child: Text(
+                    isRegister
+                        ? 'Sudah punya akun? Masuk'
+                        : 'Belum punya akun? Daftar',
+                    style: GoogleFonts.lora(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.navy,
+                    ),
+                  ),
+                ),
+              ),
             ],
           );
         }),
       ),
     );
   }
-
-  Widget _buildBottomRow(bool isRegister) {
-    final loading = controller.isLoading.value;
-
-    return Row(
-      children: [
-        Expanded(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Text(
-                isRegister ? 'Sudah punya akun?' : 'Belum punya akun?',
-                textAlign: TextAlign.center,
-                style: GoogleFonts.lora(
-                  fontSize: 13,
-                  color: AppColors.textDark,
-                ),
-              ),
-              GestureDetector(
-                onTap: loading ? null : controller.toggleMode,
-                child: Text(
-                  isRegister ? 'masuk disini' : 'daftar disini',
-                  style: GoogleFonts.lora(
-                    fontSize: 13,
-                    color: AppColors.link,
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
-        const SizedBox(width: 12),
-        _GradientButton(
-          label: isRegister ? 'Sign-in' : 'Log-in',
-          isLoading: loading,
-          onTap: controller.submit,
-        ),
-      ],
-    );
-  }
 }
 
-/// Kotak logo. Ganti isinya dengan Image.asset kalau sudah ada file logo.
-class _Logo extends StatelessWidget {
-  const _Logo();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      width: 70,
-      height: 66,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(16),
-        gradient: const LinearGradient(
-          begin: Alignment.topRight,
-          end: Alignment.bottomLeft,
-          colors: [AppColors.logoTop, AppColors.logoBottom],
-        ),
-      ),
-      child: const Icon(Icons.storefront_rounded, color: Colors.white, size: 38),
-    );
-  }
-}
-
-/// Input putih berbentuk pil seperti di desain.
+/// Input putih berbentuk pil, dengan ikon di kiri.
 class _RoundedField extends StatelessWidget {
   const _RoundedField({
     required this.controller,
     required this.hint,
+    required this.icon,
     this.validator,
     this.obscure = false,
     this.keyboardType,
@@ -178,6 +194,7 @@ class _RoundedField extends StatelessWidget {
 
   final TextEditingController controller;
   final String hint;
+  final IconData icon;
   final String? Function(String?)? validator;
   final bool obscure;
   final TextInputType? keyboardType;
@@ -197,74 +214,25 @@ class _RoundedField extends StatelessWidget {
       obscureText: obscure,
       keyboardType: keyboardType,
       validator: validator,
-      style: GoogleFonts.lora(fontSize: 17, color: Colors.black87),
+      style: GoogleFonts.lora(fontSize: 18, color: Colors.black87),
       decoration: InputDecoration(
         hintText: hint,
         hintStyle: GoogleFonts.lora(fontSize: 18, color: AppColors.hint),
         filled: true,
         fillColor: Colors.white,
-        isDense: true,
         contentPadding:
-            const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            const EdgeInsets.symmetric(horizontal: 18, vertical: 16),
+        prefixIcon: Icon(icon, color: AppColors.navy),
         suffixIcon: suffix,
-        suffixIconConstraints:
-            const BoxConstraints(minWidth: 40, minHeight: 24),
         border: _border(),
         enabledBorder: _border(),
         focusedBorder: _border(AppColors.bgTop),
         errorBorder: _border(AppColors.danger),
         focusedErrorBorder: _border(AppColors.danger),
         errorStyle: GoogleFonts.lora(
-          fontSize: 12,
+          fontSize: 13,
           color: AppColors.danger,
           fontWeight: FontWeight.w600,
-        ),
-      ),
-    );
-  }
-}
-
-/// Tombol kotak dengan gradasi abu-abu ke putih (Log-in / Sign-in).
-class _GradientButton extends StatelessWidget {
-  const _GradientButton({
-    required this.label,
-    required this.isLoading,
-    required this.onTap,
-  });
-
-  final String label;
-  final bool isLoading;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    return Material(
-      color: Colors.transparent,
-      child: InkWell(
-        onTap: isLoading ? null : onTap,
-        child: Ink(
-          width: 116,
-          height: 42,
-          decoration: const BoxDecoration(
-            gradient: LinearGradient(
-              colors: [Color(0xFFA6A6A6), Colors.white],
-            ),
-          ),
-          child: Center(
-            child: isLoading
-                ? const SizedBox(
-                    width: 20,
-                    height: 20,
-                    child: CircularProgressIndicator(
-                      strokeWidth: 2.5,
-                      color: Colors.black54,
-                    ),
-                  )
-                : Text(
-                    label,
-                    style: GoogleFonts.lora(fontSize: 20, color: Colors.black),
-                  ),
-          ),
         ),
       ),
     );

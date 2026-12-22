@@ -96,19 +96,22 @@ class FormPelangganController extends GetxController {
       tanggalMasuk: tanggalMasuk.value,
       tanggalTenggat: tanggalTenggat.value!,
       catatan: catatanC.text.trim(),
+      // Kalau hutang diisi lagi (> 0), simpanan "sebelum lunas" tidak dipakai
+      hutangSebelumLunas: Formatter.angka(jumlahC.text) > 0
+          ? 0
+          : (_lama?.hutangSebelumLunas ?? 0),
     );
 
     isSaving.value = true;
     try {
-      final online =
-          isEdit ? await _service.update(data) : await _service.tambah(data);
+      if (isEdit) {
+        await _service.update(data);
+      } else {
+        await _service.tambah(data);
+      }
       isSaving.value = false;
       Get.back(result: data);
-      if (online) {
-        Pesan.sukses(isEdit ? 'Perubahan disimpan.' : 'Pelanggan ditambahkan.');
-      } else {
-        Pesan.info('Tersimpan di HP, akan dikirim saat online.');
-      }
+      Pesan.sukses(isEdit ? 'Perubahan disimpan.' : 'Pelanggan ditambahkan.');
     } catch (_) {
       isSaving.value = false;
       Pesan.gagal('Gagal menyimpan. Coba lagi.');

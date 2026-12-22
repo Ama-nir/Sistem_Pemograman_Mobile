@@ -23,20 +23,21 @@ class Validators {
     if (value != password) return 'Password tidak sama';
     return null;
   }
+
   static String? wajib(String? value, String namaField) {
     if (value == null || value.trim().isEmpty) return '$namaField wajib diisi';
     return null;
   }
 
-static String? noHp(String? value) {
-  final v = value?.replaceAll(RegExp(r'[^0-9]'), '') ?? '';
-  if (v.isEmpty) return 'Nomor telepon wajib diisi';
-  if (v.length < 9 || v.length > 14) return 'Nomor telepon 9-14 digit';
-  if (!v.startsWith('08') && !v.startsWith('628') && !v.startsWith('8')) {
-    return 'Nomor harus diawali 08, 628, atau 8';
+  static String? noHp(String? value) {
+    final v = value?.replaceAll(RegExp(r'[^0-9]'), '') ?? '';
+    if (v.isEmpty) return 'Nomor telepon wajib diisi';
+    if (v.length < 9 || v.length > 14) return 'Nomor telepon 9-14 digit';
+    if (!v.startsWith('08') && !v.startsWith('628') && !v.startsWith('8')) {
+      return 'Nomor harus diawali 08, 628, atau 8';
+    }
+    return null;
   }
-  return null;
-}
 
   static String? jumlah(String? value, {bool bolehNol = false}) {
     final v = value?.replaceAll(RegExp(r'[^0-9]'), '') ?? '';
