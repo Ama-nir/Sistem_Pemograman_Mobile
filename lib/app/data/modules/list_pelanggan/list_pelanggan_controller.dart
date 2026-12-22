@@ -1,9 +1,9 @@
 import 'dart:async';
 
-import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 
 import '../pelanggan_model.dart';
+import '../../routes/app_routes.dart';
 import '../../services/pelanggan_services.dart';
 
 class ListPelangganController extends GetxController {
@@ -21,7 +21,6 @@ class ListPelangganController extends GetxController {
     fetchPelanggan();
   }
 
-  /// Mendengarkan data pelanggan dari Firestore secara realtime.
   void fetchPelanggan() {
     isLoading.value = true;
     errorMessage.value = null;
@@ -39,24 +38,10 @@ class ListPelangganController extends GetxController {
     );
   }
 
-  void goTambah() {
-    // TODO: ganti dengan Get.toNamed(Routes.pelangganForm) setelah halaman form dibuat
-    _segera('Halaman tambah pelanggan');
-  }
+  void goTambah() => Get.toNamed(Routes.formPelanggan);
 
-  void openDetail(Pelanggan p) {
-    // TODO: ganti dengan Get.toNamed(Routes.pelangganDetail, arguments: p)
-    _segera('Detail ${p.nama}');
-  }
-
-  void _segera(String nama) {
-    Get.snackbar(
-      'Segera',
-      '$nama dibuat di tahap berikutnya.',
-      snackPosition: SnackPosition.BOTTOM,
-      margin: const EdgeInsets.all(16),
-    );
-  }
+  void openDetail(Pelanggan p) =>
+      Get.toNamed(Routes.detailPelanggan, arguments: p);
 
   @override
   void onClose() {

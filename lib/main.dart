@@ -10,6 +10,8 @@ import 'app/data/routes/app_routes.dart';
 import 'app/data/utils/app_theme.dart';
 import 'app/data/services/pelanggan_services.dart';
 import 'app/data/widgets/menu_controller.dart';
+import 'app/data/services/local_db.dart';
+import 'app/data/services/notifikasi.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -24,6 +26,8 @@ void main() async {
   // 2. Daftarkan AuthService sekali untuk seluruh aplikasi
   //    (permanent: tidak dihapus saat pindah halaman)
   Get.put(AuthService(), permanent: true);
+  await Get.putAsync(() => LocalDbService().init(), permanent: true);
+  await Get.putAsync(() => NotifikasiService().init(), permanent: true);
   Get.put(PelangganService(), permanent: true);
   Get.put(AppMenuController(), permanent: true);
 

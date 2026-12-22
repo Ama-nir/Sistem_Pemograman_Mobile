@@ -1,27 +1,35 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
-/// Bentuk data satu pelanggan.
+/// Satu pelanggan beserta catatan hutangnya.
 class Pelanggan {
   final String id;
   final String nama;
   final String noHp;
-  final String alamat;
+  final int jumlahHutang;
+  final DateTime tanggalMasuk;
+  final DateTime tanggalTenggat;
+  final String catatan; // opsional: cicilan, keterangan, dll.
 
-  /// Total sisa utang dari semua utang pelanggan ini.
-  /// Disimpan langsung supaya daftar tidak perlu menghitung ulang.
-  final int totalSisa;
-  final DateTime? createdAt;
-
-  Pelanggan({
+  const Pelanggan({
     required this.id,
     required this.nama,
     required this.noHp,
-    this.alamat = '',
-    this.totalSisa = 0,
-    this.createdAt,
+    required this.jumlahHutang,
+    required this.tanggalMasuk,
+    required this.tanggalTenggat,
+    this.catatan = '',
   });
 
-  /// Dokumen Firestore -> objek Pelanggan
+  bool get lunas => jumlahHutang <= 0;
+
+  /// Sudah lewat tanggal tenggat dan belum lunas.
+  bool get terlambat {
+    final now = DateTime.now();
+    final hariIni = DateTime(now.year, now.month, now.day);
+    return !lunas && tanggalTenggat.isBefore(hariIni);
+  }
+
+  // ---------- Firestore ----------
   factory Pelanggan.fromFirestore(
       DocumentSnapshot<Map<String, dynamic>> doc) {
     final data = doc.data() ?? {};
@@ -29,17 +37,45 @@ class Pelanggan {
       id: doc.id,
       nama: data['nama'] as String? ?? '',
       noHp: data['noHp'] as String? ?? '',
-      alamat: data['alamat'] as String? ?? '',
-      totalSisa: (data['totalSisa'] as num? ?? 0).toInt(),
-      createdAt: (data['createdAt'] as Timestamp?)?.toDate(),
+      jumlahHutang: (data['jumlahHutang'] as num? ?? 0).toInt(),
+      tanggalMasuk:
+          (data['tanggalMasuk'] as Timestamp?)?.toDate() ?? DateTime.now(),
+      tanggalTenggat:
+          (data['tanggalTenggat'] as Timestamp?)?.toDate() ?? DateTime.now(),
+      catatan: data['catatan'] as String? ?? '',
     );
   }
 
-  /// Objek Pelanggan -> data untuk disimpan ke Firestore
-  Map<String, dynamic> toMap() => {
+  Map<String, dynamic> toFirestore() => {
         'nama': nama,
         'noHp': noHp,
-        'alamat': alamat,
-        'totalSisa': totalSisa,
+        'jumlahHutang': jumlahHutang,
+        'tanggalMasuk': Timestamp.fromDate(tanggalMasuk),
+        'tanggalTenggat': Timestamp.fromDate(tanggalTenggat),
+        'catatan': catatan,
       };
+
+  // ---------- SQLite ----------
+  Map<String, Object?> toSql(String uid) => {
+        'id': id,
+        'uid': uid,
+        'nama': nama,
+        'no_hp': noHp,
+        'jumlah_hutang': jumlahHutang,
+        'tanggal_masuk': tanggalMasuk.millisecondsSinceEpoch,
+        'tanggal_tenggat': tanggalTenggat.millisecondsSinceEpoch,
+        'catatan': catatan,
+      };
+
+  factory Pelanggan.fromSql(Map<String, Object?> row) => Pelanggan(
+        id: row['id'] as String,
+        nama: row['nama'] as String? ?? '',
+        noHp: row['no_hp'] as String? ?? '',
+        jumlahHutang: row['jumlah_hutang'] as int? ?? 0,
+        tanggalMasuk: DateTime.fromMillisecondsSinceEpoch(
+            row['tanggal_masuk'] as int? ?? 0),
+        tanggalTenggat: DateTime.fromMillisecondsSinceEpoch(
+            row['tanggal_tenggat'] as int? ?? 0),
+        catatan: row['catatan'] as String? ?? '',
+      );
 }

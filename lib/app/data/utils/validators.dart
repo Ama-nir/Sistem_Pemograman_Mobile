@@ -23,4 +23,24 @@ class Validators {
     if (value != password) return 'Password tidak sama';
     return null;
   }
+  static String? wajib(String? value, String namaField) {
+    if (value == null || value.trim().isEmpty) return '$namaField wajib diisi';
+    return null;
+  }
+
+  static String? noHp(String? value) {
+    final v = value?.replaceAll(RegExp(r'[^0-9]'), '') ?? '';
+    if (v.isEmpty) return 'Nomor telepon wajib diisi';
+    if (v.length < 9 || v.length > 14) return 'Nomor telepon 9-14 digit';
+    return null;
+  }
+
+  static String? jumlah(String? value, {bool bolehNol = false}) {
+    final v = value?.replaceAll(RegExp(r'[^0-9]'), '') ?? '';
+    if (v.isEmpty) return 'Jumlah hutang wajib diisi';
+    if (!bolehNol && int.parse(v) <= 0) {
+      return 'Jumlah hutang harus lebih dari 0';
+    }
+    return null;
+  }
 }

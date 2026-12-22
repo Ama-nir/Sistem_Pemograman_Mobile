@@ -26,6 +26,10 @@ class AppColors {
   static const panelTop = Color(0xFFC3C2D8);
   static const panelBottom = Color(0xFFC9D1F2);
   static const success = Color(0xFF2E7D32);
+
+  static const formCard = Color(0xFFC8C4DE); // kartu Catatan baru
+  static const fieldGrey = Color(0xFFD6D6D6); // kolom isian halaman edit
+  static const noteGrey = Color(0xFFC9D0DA); // kotak catatan tambahan
 }
 
 class AppTheme {
